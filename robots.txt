@@ -1,0 +1,8 @@
+# Square Inch AI landing — proposed GitHub Pages project site
+# Live only after the `square-inch-ai` repo is created and Pages is enabled.
+# Does not affect https://itsjevonwashington-del.github.io/resume/
+
+User-agent: *
+Allow: /
+
+Sitemap: https://itsjevonwashington-del.github.io/square-inch-ai/sitemap.xml
