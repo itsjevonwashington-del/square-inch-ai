@@ -140,32 +140,52 @@ textarea {
 }
 
 .brand-mark {
-  width: 1.65rem;
-  height: 1.9rem;
+  width: 1.75rem;
+  height: 2rem;
   flex-shrink: 0;
   object-fit: contain;
   display: block;
 }
 
-.brand-text sup {
-  font-size: 0.65em;
-  color: var(--si-purple);
-}
-
 .brand-text {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   line-height: 1.15;
+  min-width: 0;
+}
+
+.brand-name {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: nowrap;
 }
 
 .brand-text small {
   font-family: var(--font-mono);
   font-size: 0.62rem;
   font-weight: 400;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-muted);
-  margin-top: 0.2rem;
+  margin-top: 0.22rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Footer / caption squared mark stays subtle and baseline-aligned */
+.footer-brand sup,
+.portrait-caption sup {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  top: -0.35em;
+  vertical-align: baseline;
+  color: var(--si-purple);
 }
 
 .nav-toggle {
@@ -535,14 +555,46 @@ textarea {
 }
 
 /* —— Practice / teaching / moments / work —— */
+.practice-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 2rem 2.25rem;
+  align-items: start;
+}
+
 .practice-story p {
   color: var(--ink-muted);
-  max-width: 44rem;
+  max-width: 40rem;
 }
 
 .practice-story strong {
   color: var(--ink);
   font-weight: 600;
+}
+
+.practice-video {
+  margin: 0;
+  position: sticky;
+  top: 5.25rem;
+}
+
+.practice-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.practice-video figcaption {
+  margin-top: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
 }
 
 .teaching-list,
@@ -821,8 +873,13 @@ textarea {
 @media (max-width: 900px) {
   .hero,
   .about-grid,
-  .apply-grid {
+  .apply-grid,
+  .practice-layout {
     grid-template-columns: 1fr;
+  }
+
+  .practice-video {
+    position: static;
   }
 
   .hero {
